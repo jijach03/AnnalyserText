@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>   
+<style>
+body {
+ font-family: Arial, sans-serif;
+ max-width: 800px;
+ margin: 0 auto;
+ padding: 20px;
+ background-color: #f4f4f4;
+}
+h1 {
+ text-align: center;
+ color: #333;
+}
+textarea {
+ width: 100%;
+ height: 200px;
+ padding: 10px;
+ font-size: 16px;
+ border: 1px solid #ccc;
+ border-radius: 5px;
+ resize: vertical;
+}
+button {
+ display: block;
+ width: 100%;
+ padding: 10px;
+ font-size: 18px;
+ background-color: #d6e177;
+ color: white;
+ border: none;
+ border-radius: 5px;
+ cursor: pointer;
+ margin-top: 10px;
+}
+button:hover {
+ background-color: #68c97d;
+}
+#results {
+ margin-top: 20px;
+ padding: 15px;
+ background-color: white;
+ border-radius: 5px;
+ box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+#results h2 {
+ margin-top: 0;
+}
+</style>
+</head>
+<body>
+<h1>Analyse text</h1>
+<textarea id="textInput" placeholder="tapez le texte ici..."></textarea>
+<button onclick="analyzeText()">Analyze Text</button>
+<div id="results" style="display: none;">
+<h2>Analyse de Resultats</h2>
+<p><strong>Mot Count:</strong><span id="MotCount"></span></p>
+<p><strong>Character Count:</strong><span id="charCount"></span></p>
+<p><strong>Phrase Count:</strong><span id="phraseCount"></span></p>
+</div>
+<script>
+function analyzeText() {
+ const text = document.getElementById('textInput').value;
+ if (!text.trim()) {
+ alert('tapez ici le texte');
+ return;
+ }
+ const Mots = text.match(/\b\w+\b/g) || [];
+ const MotCount = Mots.length;
+ const charCount = text.length;
+ const phrase = text.split(/[.!?]+/).filter(ph => ph.trim().length > 0);
+ const phraseCount = phrase.length;
+ document.getElementById('MotCount').textContent = MotCount;
+ document.getElementById('charCount').textContent = charCount;
+ document.getElementById('phraseCount').textContent = phraseCount;
+ document.getElementById('results').style.display ='block';}
+</script>
+</body>
+</html>
